@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servo Motor Project</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <img src="logo.png" alt="Logo">
+        </div>
+        <div class="title">
+            <h1>Servo</h1>
+        </div>
+        <div class="menu-container">
+            <div class="menu-icon" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="dropdown-content" id="dropdownMenu">
+                <a href="Home.html">Home</a>
+                <a href="Biodata.html">Biodata</a>
+                <div class="nested-dropdown">
+                    <a href="#" onclick="toggleSubmenu(event, this)">Rangkuman</a>
+                    <div class="nested-content">
+                        <a href="Bab1.html">BAB 1</a>
+                        <a href="Bab2.html">BAB 2</a>
+                        <a href="Bab3.html">BAB 3</a>
+                    </div>
+                </div>
+              <div class="nested-dropdown">
+                    <a  href="#" onclick="toggleSubmenu(event, this)">Project</a>
+                    <div class="nested-content">
+                        <a href="Trafficlight.html">Traffic Light</a>
+                        <a href="Buzzer.html">Buzzer</a>
+                        <a href="Servo.html">Servo</a>
+                    
+                    </div>
+                </div>
+              <a href="p5.html">P5</a>
+            </div>
+        </div>
+    </nav>
+    <div class="jumbotron">
+        <h2>Rangkuman Servo Motor</h2>
+        <p>Pemahaman Dasar Penggunaan Servo Motor dengan Arduino</p>
+    </div>
+
+    <div class="content">
+        <div class="info-section">
+            <h3>1. Pengertian Servo Motor</h3>
+            <div class="typing" style="margin-bottom:20px">
+                Servo motor adalah aktuator yang memungkinkan kontrol posisi sudut secara presisi. Biasanya digunakan dalam robotika, mekanisme kontrol, dan aplikasi yang memerlukan posisi yang akurat.
+            </div>
+
+            <h3>2. Komponen yang Dibutuhkan</h3>
+            <div class="typing">
+                <ul class="numbered-list">
+                    <li>Arduino Uno R3</li>
+                    <li>Servo motor</li>
+                    <li>Kabel jumper</li>
+                  <li>Tombol/Button </li>
+                </ul>
+            </div>
+
+            <h3>3. Cara Kerja</h3>
+            <div class="typing" style="margin-bottom:20px">
+                Servo motor menerima sinyal PWM dari Arduino untuk menentukan sudut posisi porosnya. Nilai sinyal PWM menentukan arah dan posisi sudut.
+            </div>
+
+            <h3>4. Koneksi Pin Arduino</h3>
+            <div class="typing">
+                <ul class="bullet-list">
+                  <li>Button 1 → Pin 4</li>
+                  <li>Button 2 → Pin 7</li>
+                    <li>Pin kontrol servo → Pin 9</li>
+                    <li>GND servo → GND Arduino</li>
+                    <li>VCC servo → 5V Arduino atau sumber daya eksternal</li>
+                </ul>
+            </div>
+
+            <h3>5. Kode Program</h3>
+            <div class="code-section" style="margin-bottom:20px">
+                <pre >
+#include <Servo.h>
+
+Servo myServo;  // Membuat objek servo
+int pos = 0;    // Posisi awal servo
+
+// Pin untuk tombol
+const int buttonPin1 = 4;  // Tombol 1 untuk tambah 90°
+const int buttonPin2 = 7;  // Tombol 2 untuk kurangi 90°
+
+int buttonState1 = 0;   // Variabel untuk menyimpan status tombol 1
+int buttonState2 = 0;   // Variabel untuk menyimpan status tombol 2
+
+void setup() {
+myServo.attach(3);  // Servo terhubung pada pin 9
+
+pinMode(buttonPin1, INPUT_PULLUP);  // Tombol 1 sebagai input dengan internal pull-up
+pinMode(buttonPin2, INPUT_PULLUP);  // Tombol 2 sebagai input dengan internal pull-up
+        
+myServo.write(pos);  // Menetapkan posisi awal servo
+}
+
+void loop() {
+buttonState1 = digitalRead(buttonPin1);  // Membaca status tombol 1
+buttonState2 = digitalRead(buttonPin2);  // Membaca status tombol 2
+                
+// Jika tombol 1 ditekan, tambah posisi servo 90° (batas maksimum 180°)
+if (buttonState1 == LOW) {
+pos += 90;
+if (pos > 180) {
+pos = 180;  // Batas atas posisi servo
+}
+myServo.write(pos);  // Menggerakkan servo ke posisi baru
+delay(200);  // Delay untuk menghindari tombol terlalu sensitif
+}
+
+// Jika tombol 2 ditekan, kurangi posisi servo 90° (batas minimum 0°)
+if (buttonState2 == LOW) {
+pos -= 90;
+if (pos < 0) {
+pos = 0;  // Batas bawah posisi servo
+}
+myServo.write(pos);  // Menggerakkan servo ke posisi baru
+delay(200);  // Delay untuk menghindari tombol terlalu sensitif
+}
+}
+</pre>
+            </div>
+
+            <h3>6. Aplikasi di Kehidupan Nyata</h3>
+            <div class="typing">
+                <ul class="numbered-list">
+                    <li>Robot lengan (robotic arm)</li>
+                    <li>Kontrol pintu otomatis</li>
+                    <li>Kamera pemantauan</li>
+                    <li>Sistem roda gigi mekanik</li>
+                    <li>Drone untuk pengendalian arah</li>
+                </ul>
+            </div>
+
+            <h3>7. Pengembangan Lebih Lanjut</h3>
+            <div class="typing">
+                <ul class="numbered-list">
+                    <li>Integrasi dengan sensor jarak</li>
+                    <li>Kontrol menggunakan aplikasi smartphone</li>
+                    <li>Pemrograman pola gerakan kompleks</li>
+                    <li>Sistem kontrol berbasis IoT</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="external-links">
+        <h3>Contoh Penerapan Coding</h3>
+        <a href="https://wokwi.com/projects/413686445886314497" target="_blank">Simulasi Servo Motor</a>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const menuIcon = document.querySelector('.menu-icon');
+            const dropdownMenu = document.getElementById("dropdownMenu");
+            
+            menuIcon.classList.toggle("active");
+            
+            if (!dropdownMenu.classList.contains('show')) {
+                dropdownMenu.style.display = 'block';
+                setTimeout(() => {
+                    dropdownMenu.classList.add('show');
+                }, 10);
+            } else {
+                dropdownMenu.classList.remove('show');
+                setTimeout(() => {
+                    dropdownMenu.style.display = 'none';
+                }, 300);
+            }
+        }
+
+        function toggleSubmenu(event, element) {
+            event.preventDefault();
+            const nestedDropdown = element.parentElement;
+            const nestedContent = nestedDropdown.querySelector('.nested-content');
+            
+            if (nestedDropdown.classList.contains('active')) {
+                nestedContent.style.animation = 'slideUp 0.3s ease forwards';
+                setTimeout(() => {
+                    nestedDropdown.classList.remove('active');
+                    nestedContent.style.animation = '';
+                }, 300);
+            } else {
+                nestedDropdown.classList.add('active');
+                nestedContent.style.animation = 'slideDown 0.3s ease forwards';
+            }
+        }
+
+        // Close menu when clicking outside
+        window.onclick = function(event) {
+            if (!event.target.matches('.menu-icon') && 
+                !event.target.matches('.fa-bars') && 
+                !event.target.matches('.nested-dropdown > a')) {
+                
+                const menuIcon = document.querySelector('.menu-icon');
+                const dropdownMenu = document.getElementById("dropdownMenu");
+                const nestedDropdowns = document.getElementsByClassName("nested-dropdown");
+                
+                menuIcon.classList.remove("active");
+                
+                if (dropdownMenu.classList.contains('show')) {
+                    dropdownMenu.classList.remove('show');
+                    setTimeout(() => {
+                        dropdownMenu.style.display = 'none';
+                    }, 300);
+                }
+
+                for (var i = 0; i < nestedDropdowns.length; i++) {
+                    const nestedDropdown = nestedDropdowns[i];
+                    const nestedContent = nestedDropdown.querySelector('.nested-content');
+                    
+                    if (nestedDropdown.classList.contains('active')) {
+                        nestedContent.style.animation = 'slideUp 0.3s ease forwards';
+                        setTimeout(() => {
+                            nestedDropdown.classList.remove('active');
+                            nestedContent.style.animation = '';
+                        }, 300);
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+      <footer class="footer">
+        <div class="social-links">
+            <a href="https://www.instagram.com/destin_yogaa" target="_blank">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                @destin_yogaa
+            </a>
+        </div>
+        <div class="copyright">
+            © 2024 Destin | Sistem Informasi
+        </div>
+    </footer>
+</html>

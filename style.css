@@ -1,0 +1,688 @@
+/*typing*/
+.typing {
+  line-height:25px;
+  color: black;
+}
+/* style.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f8ff;
+  
+}
+{
+font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: px;
+  
+        }
+        ul {
+            margin-bottom: 20px;
+        }
+/* Navigation */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: #87ceeb;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo img {
+    height: 70px;
+}
+
+.title h1 {
+    color: #ffffff;
+    font-size: 2rem;
+}
+
+.menu-container {
+    position: relative;
+}
+
+/* style.css */
+/* ... (CSS sebelumnya tetap sama sampai bagian menu) ... */
+
+/* Animasi untuk menu icon */
+.menu-icon {
+    font-size: 1.5rem;
+    color: white;
+    cursor: pointer;
+    padding: 10px;
+    transition: transform 0.3s ease;
+}
+
+.menu-icon.active {
+    transform: rotate(90deg);
+}
+
+/* Styling untuk dropdown */
+/* style.css */
+/* ... (CSS sebelumnya tetap sama sampai bagian dropdown) ... */
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    background-color: rgba(255, 255, 255, 0.95);
+    min-width: 180px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    z-index: 1;
+    border-radius: 8px;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+}
+
+.dropdown-content.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.dropdown-content a {
+    color: #333;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.dropdown-content a:last-child {
+    border-bottom: none;
+}
+
+.dropdown-content a:hover {
+    background-color: #e3f2fd;
+    padding-left: 20px;
+    color: #1e90ff;
+}
+
+/* Styling untuk nested dropdown */
+.nested-dropdown {
+    position: relative;
+}
+
+/* Project menu styles */
+.nested-dropdown > a {
+    font-weight: 500;
+    color: black !important;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    margin: 2px 4px;
+}
+
+.nested-content {
+    display: none;
+    position: absolute;
+    left: 100%;
+    top: 0;
+    background-color: rgba(255, 255, 255, 0.98);
+    min-width: 140px; /* Lebih kecil dari menu utama */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border-radius: 6px;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+}
+
+.nested-content a {
+    font-size: 0.8rem; /* Font lebih kecil */
+    padding: 8px 12px; /* Padding lebih kecil */
+    color: #666;
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+}
+
+.nested-content a:hover {
+    background-color: #f0f7ff;
+    color: #0066cc;
+}
+
+.nested-dropdown:hover .nested-content {
+    display: block;
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .dropdown-content {
+        position: fixed;
+        top: 80px;
+        right: 20px;
+        width: 200px;
+        max-width: 80%;
+        transform: translateY(-20px);
+    }
+
+    .nested-content {
+        position: static;
+        display: none;
+        box-shadow: none;
+        opacity: 1;
+        transform: none;
+        width: 90%; /* Lebih kecil dari menu utama */
+        margin: 4px auto;
+        background-color: #f8f9fa;
+        border-radius: 4px;
+    }
+
+    .nested-dropdown {
+        position: static;
+    }
+
+    .nested-dropdown > a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 4px 0;
+        padding: 12px 16px;
+    }
+
+    .nested-dropdown > a::after {
+        content: '▼';
+        font-size: 0.8em;
+        transition: transform 0.3s ease;
+    }
+
+    .nested-dropdown.active > a::after {
+        transform: rotate(180deg);
+    }
+
+    .nested-dropdown:hover .nested-content {
+        display: none;
+    }
+
+    .nested-dropdown.active .nested-content {
+        display: block;
+        animation: slideDown 0.3s ease forwards;
+    }
+
+    .nested-content a {
+        padding: 8px 12px;
+        margin: 2px 0;
+        border-radius: 4px;
+        border: none;
+        background-color: #fff;
+    }
+
+    .nested-content a:hover {
+        background-color: #e3f2fd;
+    }
+}
+
+/* Animations */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+/* ... (CSS lainnya tetap sama) ... */
+
+/* ... (CSS lainnya tetap sama) ... */
+
+/* Jumbotron */
+.jumbotron {
+    background: linear-gradient(135deg, #87ceeb, #1e90ff);
+    color: white;
+    text-align: center;
+    padding: 4rem 2rem;
+    margin-bottom: 2rem;
+}
+
+.jumbotron h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.jumbotron p {
+    font-size: 1.2rem;
+}
+
+/* Content */
+.content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.info-section {
+    margin-bottom: 3rem;
+}
+
+.info-section h3 birmat
+{
+  color: #00008B;
+}
+
+.info-section h3 {
+    color: #1e90ff;
+    margin-bottom: 1rem;
+}
+
+.info-section p {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+/*gallery1*/
+.gallery1 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  
+}
+
+.gallery-item {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.gallery-item img {
+    width: 80%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.03);
+}
+
+/* Add titles below images */
+.gallery-item::after {
+    content: attr(data-title);
+    padding: 1rem 0;
+    font-size: 1.1rem;
+    color: #333;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .gallery {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+    }
+    
+    .gallery-item {
+        padding: 1rem;
+    }
+    
+    .gallery-item img {
+        height: 200px;
+    }
+}
+/* Gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery-item {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.gallery-item img {
+    width: 80%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.gallery-item img:hover {
+    transform: scale(1.03);
+}
+
+/* Add titles below images */
+.gallery-item::after {
+    content: attr(data-title);
+    padding: 1rem 0;
+    font-size: 1.1rem;
+    color: #333;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .gallery {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+    }
+    
+    .gallery-item {
+        padding: 1rem;
+    }
+    
+    .gallery-item img {
+        height: 200px;
+    }
+}
+/* Footer */
+footer {
+    background-color: #02035e;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2rem;
+    min-height: auto;
+  width: 100%;}
+  .footer a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+    
+        }
+        
+        .footer a:hover {
+            color: #ccc;
+          
+        }
+        
+        .social-links {
+            margin: 10px 0;
+        }
+        
+        .copyright {
+            font-size: 14px;
+        }
+  
+}
+
+/* Responsive Design */
+@media (max-width: 768px){
+    
+    .jumbotron h2 {
+        font-size: 2rem;
+    }
+
+    /* Perbaikan menu dropdown untuk mobile */
+    .dropdown-content {
+        position: fixed;
+        top: 80px; /* Sesuaikan dengan tinggi navbar */
+        right: 20px;
+        width: 200px;
+        max-width: 80%;
+    }
+
+    .nested-content {
+        position: static;
+        display: none;
+        box-shadow: none;
+        margin-left: 1rem;
+        background-color: #f5f5f5;
+    }
+
+    .nested-dropdown {
+        position: static;
+    }
+
+    .nested-dropdown:hover .nested-content {
+        display: none; /* Menonaktifkan hover untuk mobile */
+    }
+
+    .nested-dropdown.active .nested-content {
+        display: block;
+    }
+
+    /* Mengubah tanda panah ke bawah untuk mobile */
+    .nested-dropdown > a::after {
+        content: ' ▼';
+        float: right;
+    }
+}
+/* biodata.css */
+.biodata-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 20px;
+}
+
+.profile-section {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, #87ceeb, #1e90ff);
+    border-radius: 15px;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.profile-image {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-name {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.profile-title {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.biodata-card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+.biodata-item {
+    display: flex;
+    margin-bottom: 1.2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.biodata-item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.biodata-item .label {
+    width: 100px;
+    font-weight: 600;
+    color: #1e90ff;
+}
+
+.biodata-item .value {
+    flex: 1;
+    color: #333;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .biodata-container {
+        margin: 1rem auto;
+    }
+
+    .profile-section {
+        padding: 1.5rem;
+    }
+
+    .profile-image {
+        width: 150px;
+        height: 150px;
+    }
+
+    .profile-name {
+        font-size: 1.5rem;
+    }
+
+    .biodata-item {
+        flex-direction: column;
+    }
+
+    .biodata-item .label {
+        width: 100%;
+        margin-bottom: 0.3rem;
+    }
+
+    .biodata-item {
+        padding: 0.8rem 0;
+    }
+}
+
+/* Hover Effects */
+.biodata-card:hover {
+    transform: translateY(-5px);
+    transition: transform 0.3s ease;
+}
+
+.biodata-item:hover {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding-left: 10px;
+    transition: all 0.3s ease;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.biodata-container {
+    animation: fadeIn 0.5s ease-out;
+}
+.external-links {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .external-links h3 {
+            color: #1e90ff;
+            margin-bottom: 1rem;
+        }
+
+        .external-links a {
+            color: #1e90ff;
+            text-decoration: none;
+            display: block;
+            padding: 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .external-links a:hover {
+            color: #0056b3;
+            padding-left: 10px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+        }
+
+        .external-links a::before {
+            content: "🔗";
+            margin-right: 8px;
+        }
+.info-section a {
+            color: #1e90ff;
+            text-decoration: none;
+            border-bottom: 1px dotted #1e90ff;
+            transition: all 0.3s ease;
+        }
+
+        .info-section a:hover {
+            color: #0056b3;
+            border-bottom: 1px solid #0056b3;
+        }
+pre {
+    overflow-x: auto; /* Tambahkan scrollbar horizontal jika konten terlalu lebar */
+    white-space: pre-wrap; /* Bungkus teks jika memungkinkan */
+    word-wrap: break-word; /* Pecahkan kata panjang */
+    background-color: #f4f4f4; /* Warna latar belakang untuk memisahkan area kode */
+    padding: 10px; /* Ruang di sekitar teks */
+    border-radius: 5px; /* Sudut yang lebih halus */
+    border: 1px solid #ccc; /* Tambahkan garis batas */
+}
+
+

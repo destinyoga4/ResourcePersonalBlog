@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Single Board Computer dan Controller</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+        <nav>
+        <div class="logo">
+            <img src="logo.png" alt="Logo">
+        </div>
+        <div class="title">
+            <h1>BAB 2</h1>
+        </div>
+        <div class="menu-container">
+            <div class="menu-icon" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="dropdown-content" id="dropdownMenu">
+                <a href="Home.html">Home</a>
+                <a href="Biodata.html">Biodata</a>
+                <div class="nested-dropdown">
+                    <a href="#" onclick="toggleSubmenu(event, this)">Rangkuman</a>
+                    <div class="nested-content">
+                        <a href="Bab1.html">BAB 1</a>
+                        <a href="Bab2.html">BAB 2</a>
+                        <a href="Bab3.html">BAB 3</a>
+                    </div>
+                </div>
+              <div class="nested-dropdown">
+                    <a  href="#" onclick="toggleSubmenu(event, this)">Project</a>
+                    <div class="nested-content">
+                        <a href="Trafficlight.html">Traffic Light</a>
+                        <a href="Buzzer.html">Buzzer</a>
+                        <a href="Servo.html">Servo</a>
+                    
+                    </div>
+                </div>
+              <a href="p5.html">P5</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Jumbotron -->
+    <div class="jumbotron">
+        <h2>Single Board Computer dan Controller</h2>
+        <p>Informasi dan perbandingan tentang SBC dan SBC Controller</p>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+        <div class="info-section">
+            <h3>1. Single Board Computer (SBC)</h3>
+            <ul>
+              <div class="typing">
+                <li>Merupakan komputer lengkap yang dibangun di atas satu papan sirkuit dengan
+ memiliki semua komponen yang diperlukandiperlukan seperti mikroprosesor, memori, input/output. 
+Contoh populer: Raspberry Pi, BeagleBone, Orange Pi
+Dapat menjalankan sistem operasi lengkap seperti Linux
+Digunakan untuk proyek DIY, pembelajaran, dan aplikasi embedded</li>
+              </div>
+            </ul>
+
+            <h3>2. Single Board Controller (SBC)</h3>
+            <p style="color: black">Berbeda dengan Single Board Computer, fokus pada kontrol dan automasi</p>
+
+            <h4>A. Pengantar Arduino</h4>
+            <ul>
+              <div class="typing">
+                <li>Platform open-source untuk proyek elektronik</li>
+                <li>Terdiri dari hardware (board) dan software (IDE)</li>
+                <li>Mudah dipelajari, berbasis mikrocontroller ATmega</li>
+                <li>Dapat diprogram untuk berbagai aplikasi</li>
+              </div>
+            </ul>
+          <h4>B. Instalasi IDE Arduino</h4>
+            <ul>
+              <div class="typing">
+                <li>IDE (Integrated Development Environment) adalah software untuk memprogram Arduino</li>
+                <li>Langkah instalasi:</li>
+                <li>Download dari arduino.cc</li>
+                <li>Install sesuai sistem operasi</li>
+                <li>Install driver board</li>
+                <li>Konfigurasi port dan board type</li>
+              </div>
+            </ul>
+
+            <h4>C. Komponen Penunjang</h4>
+            <ul>
+              <div class="typing">
+                <li>Sensor: suhu, kelembaban, cahaya</li>
+                <li>Aktuator: motor, relay, LED</li>
+                <li>Komponen pasif: resistor, kapasitor</li>
+                <li>Modul tambahan: LCD, motor driver</li>
+              </div>
+            </ul>
+
+            <h4>D. Simulator Arduino</h4>
+          
+          
+            <ul>
+              <div class="typing">
+              <li>Memungkinkan testing tanpa hardware</li>
+            <li>Software untuk simulasi rangkaian Arduino:</li>
+                <li>Tinkercad</li>
+                <li>Proteus</li>
+                <li>Fritzing</li>
+                <li>Virtual Breadboard</li>
+              </div>
+            </ul>
+        </div>
+      <h4>E. Uno ArduSim</h4>
+            <ul>
+              <div class="typing">
+                <li>Simulator Arduino khusus untuk pembelajaran</li>
+                <li>Fitur :</li>
+                <li>Antarmuka sederhana</li>
+                <li>Simulasi real-time</li>
+                <li>Debug program</li>
+                <li>Visualisasi komponen</li>
+                <li>Support berbagai sensor dan aktuator</li>
+              </div>
+            </ul>
+
+        <h3>3. Perbedaan Utama</h3>
+        <ul>
+          <div class="typing">
+            <li>SBC dapat menjalankan OS lengkap, controller tidak</li>
+            <li>SBC lebih kuat tetapi konsumsi daya besar</li>
+            <li>Controller fokus pada tugas spesifik</li>
+            <li>SBC lebih mahal dibanding controller</li>
+            <li>Controller lebih sederhana untuk diprogram</li>
+          </div>
+        </ul>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="social-links">
+            <a href="https://www.instagram.com/destin_yogaa" target="_blank">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                @destin_yogaa
+            </a>
+        </div>
+        <div class="copyright">
+            © 2024 Destin | Sistem Informasi
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menuIcon = document.querySelector('.menu-icon');
+            const dropdownMenu = document.getElementById("dropdownMenu");
+            
+            menuIcon.classList.toggle("active");
+            
+            if (!dropdownMenu.classList.contains('show')) {
+                dropdownMenu.style.display = 'block';
+                setTimeout(() => {
+                    dropdownMenu.classList.add('show');
+                }, 10);
+            } else {
+                dropdownMenu.classList.remove('show');
+                setTimeout(() => {
+                    dropdownMenu.style.display = 'none';
+                }, 300);
+            }
+        }
+
+        function toggleSubmenu(event, element) {
+            event.preventDefault();
+            const nestedDropdown = element.parentElement;
+            const nestedContent = nestedDropdown.querySelector('.nested-content');
+            
+            if (nestedDropdown.classList.contains('active')) {
+                nestedContent.style.animation = 'slideUp 0.3s ease forwards';
+                setTimeout(() => {
+                    nestedDropdown.classList.remove('active');
+                    nestedContent.style.animation = '';
+                }, 300);
+            } else {
+                nestedDropdown.classList.add('active');
+                nestedContent.style.animation = 'slideDown 0.3s ease forwards';
+            }
+        }
+
+        // Close menu when clicking outside
+        window.onclick = function(event) {
+            if (!event.target.matches('.menu-icon') && 
+                !event.target.matches('.fa-bars') && 
+                !event.target.matches('.nested-dropdown > a')) {
+                
+                const menuIcon = document.querySelector('.menu-icon');
+                const dropdownMenu = document.getElementById("dropdownMenu");
+                const nestedDropdowns = document.getElementsByClassName("nested-dropdown");
+                
+                menuIcon.classList.remove("active");
+                
+                if (dropdownMenu.classList.contains('show')) {
+                    dropdownMenu.classList.remove('show');
+                    setTimeout(() => {
+                        dropdownMenu.style.display = 'none';
+                    }, 300);
+                }
+
+                for (var i = 0; i < nestedDropdowns.length; i++) {
+                    const nestedDropdown = nestedDropdowns[i];
+                    const nestedContent = nestedDropdown.querySelector('.nested-content');
+                    
+                    if (nestedDropdown.classList.contains('active')) {
+                        nestedContent.style.animation = 'slideUp 0.3s ease forwards';
+                        setTimeout(() => {
+                            nestedDropdown.classList.remove('active');
+                            nestedContent.style.animation = '';
+                        }, 300);
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>

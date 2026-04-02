@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buzzer Project</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <img src="logo.png" alt="Logo">
+        </div>
+        <div class="title">
+            <h1>Buzzer</h1>
+        </div>
+        <div class="menu-container">
+            <div class="menu-icon" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="dropdown-content" id="dropdownMenu">
+                <a href="Home.html">Home</a>
+                <a href="Biodata.html">Biodata</a>
+                <div class="nested-dropdown">
+                    <a href="#" onclick="toggleSubmenu(event, this)">Rangkuman</a>
+                    <div class="nested-content">
+                        <a href="Bab1.html">BAB 1</a>
+                        <a href="Bab2.html">BAB 2</a>
+                        <a href="Bab3.html">BAB 3</a>
+                    </div>
+                </div>
+              <div class="nested-dropdown">
+                    <a  href="#" onclick="toggleSubmenu(event, this)">Project</a>
+                    <div class="nested-content">
+                        <a href="Trafficlight.html">Traffic Light</a>
+                        <a href="Buzzer.html">Buzzer</a>
+                        <a href="Servo.html">Servo</a>
+                    
+                    </div>
+                </div>
+              <a href="p5.html">P5</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="jumbotron">
+        <h2>Rangkuman Buzzer</h2>
+        <p>Pemahaman Dasar Penggunaan Buzzer dengan Arduino</p>
+    </div>
+
+    <div class="content">
+        <div class="info-section">
+            <h3>1. Pengertian Buzzer</h3>
+            <div class="typing" style="margin-bottom:20px">
+                Buzzer adalah perangkat elektronik yang digunakan untuk menghasilkan suara atau nada. Biasanya digunakan dalam aplikasi alarm, notifikasi, dan sistem peringatan.
+            </div>
+
+            <h3>2. Komponen yang Dibutuhkan</h3>
+            <div class="typing">
+                <ul class="numbered-list">
+                    <li>Arduino Uno R3</li>
+                    <li>Buzzer</li>
+                    <li>Kabel jumper</li>
+                    <li>Breadboard</li>
+                </ul>
+            </div>
+
+            <h3>3. Cara Kerja</h3>
+            <div class="typing" style="margin-bottom:20px">
+                Arduino mengontrol buzzer dengan memberikan sinyal pada pin digital. Sinyal tersebut dapat berupa pulsa (PWM) untuk menghasilkan berbagai nada.
+            </div>
+
+            <h3>4. Koneksi Pin Arduino</h3>
+            <div class="typing">
+                <ul class="bullet-list">
+                    <li>Pin positif buzzer → Pin digital Arduino (Pin 8)</li>
+                    <li>Pin negatif buzzer → GND Arduino</li>
+                </ul>
+            </div>
+
+            <h3>5. Kode Program</h3>
+            <div class="code-section" style="margin-bottom:20px">
+              <p style="color:black">Kode dibawah adalah contoh penggunaan Buzzer untuk menyanyikan lagu Gundul-gundul Pacul</p>
+                <pre>
+const int buzzerPin = 8; // Pin yang terhubung ke buzzer
+
+// Nada-nada lagu Pelangi-Pelangi (frekuensi dalam Hertz)
+int nada[] = {  262, 330, 262, 330, 349, 392,0  , 392,0  , 494, 523, 494, 523, 494, 392,0  , 262, 330, 262, 330, 349, 392,0  , 392, 0  , 494, 523, 494, 523, 494, 392, 0 , 262, 330, 392, 349,0  ,349,392, 349, 330, 262, 349, 330, 262,0  , 262, 262, 330, 392, 349,0  ,349,392, 349, 330, 262, 349, 330, 262}; 
+int durasi[] = {300, 300, 300, 300, 300, 100,200, 200,400, 300, 300, 300, 300, 300, 600,400, 300, 300, 300, 300, 300,100, 200, 200, 400, 300, 300, 300, 300, 300, 500,300, 600, 600, 600, 300,100,300,300, 300, 300, 300, 300, 300, 300,300, 300, 700, 700, 700, 300,100,300,300, 300, 300, 300, 300, 300, 300}; // Durasi dalam milidetik
+
+void setup() {
+pinMode(buzzerPin, OUTPUT);
+}
+
+void loop() {
+for (int i = 0; i < sizeof(nada)/sizeof(int); i++) {
+tone(buzzerPin, nada[i], durasi[i]);
+delay(durasi[i]);
+noTone(buzzerPin);
+}
+}
+                </pre>
+            </div>
+
+            <h3>6. Aplikasi di Kehidupan Nyata</h3>
+            <div class="typing">
+                <ul class="numbered-list">
+                    <li>Sistem alarm kebakaran</li>
+                    <li>Peringatan pintu terbuka</li>
+                    <li>Pengingat waktu atau timer</li>
+                    <li>Sistem notifikasi perangkat elektronik</li>
+                </ul>
+            </div>
+
+            <h3>7. Pengembangan Lebih Lanjut</h3>
+            <div class="typing">
+                <ul class="numbered-list">
+                    <li>Integrasi dengan sensor jarak</li>
+                    <li>Penggunaan melodi kompleks</li>
+                    <li>Kontrol volume suara</li>
+                    <li>Pengendalian berbasis IoT</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="external-links">
+        <h3>Contoh Penerapan Coding</h3>
+        <a href="https://wokwi.com/projects/413053140838475777" target="_blank">Simulasi Buzzer</a>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const menuIcon = document.querySelector('.menu-icon');
+            const dropdownMenu = document.getElementById("dropdownMenu");
+            
+            menuIcon.classList.toggle("active");
+            
+            if (!dropdownMenu.classList.contains('show')) {
+                dropdownMenu.style.display = 'block';
+                setTimeout(() => {
+                    dropdownMenu.classList.add('show');
+                }, 10);
+            } else {
+                dropdownMenu.classList.remove('show');
+                setTimeout(() => {
+                    dropdownMenu.style.display = 'none';
+                }, 300);
+            }
+        }
+
+        function toggleSubmenu(event, element) {
+            event.preventDefault();
+            const nestedDropdown = element.parentElement;
+            const nestedContent = nestedDropdown.querySelector('.nested-content');
+            
+            if (nestedDropdown.classList.contains('active')) {
+                nestedContent.style.animation = 'slideUp 0.3s ease forwards';
+                setTimeout(() => {
+                    nestedDropdown.classList.remove('active');
+                    nestedContent.style.animation = '';
+                }, 300);
+            } else {
+                nestedDropdown.classList.add('active');
+                nestedContent.style.animation = 'slideDown 0.3s ease forwards';
+            }
+        }
+
+        // Close menu when clicking outside
+        window.onclick = function(event) {
+            if (!event.target.matches('.menu-icon') && 
+                !event.target.matches('.fa-bars') && 
+                !event.target.matches('.nested-dropdown > a')) {
+                
+                const menuIcon = document.querySelector('.menu-icon');
+                const dropdownMenu = document.getElementById("dropdownMenu");
+                const nestedDropdowns = document.getElementsByClassName("nested-dropdown");
+                
+                menuIcon.classList.remove("active");
+                
+                if (dropdownMenu.classList.contains('show')) {
+                    dropdownMenu.classList.remove('show');
+                    setTimeout(() => {
+                        dropdownMenu.style.display = 'none';
+                    }, 300);
+                }
+
+                for (var i = 0; i < nestedDropdowns.length; i++) {
+                    const nestedDropdown = nestedDropdowns[i];
+                    const nestedContent = nestedDropdown.querySelector('.nested-content');
+                    
+                    if (nestedDropdown.classList.contains('active')) {
+                        nestedContent.style.animation = 'slideUp 0.3s ease forwards';
+                        setTimeout(() => {
+                            nestedDropdown.classList.remove('active');
+                            nestedContent.style.animation = '';
+                        }, 300);
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+  <footer class="footer">
+        <div class="social-links">
+            <a href="https://www.instagram.com/destin_yogaa" target="_blank">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                @destin_yogaa
+            </a>
+        </div>
+        <div class="copyright">
+            © 2024 Destin | Sistem Informasi
+        </div>
+    </footer>
+</html>

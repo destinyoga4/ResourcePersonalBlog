@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informatika</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <img src="logo.png" alt="Logo">
+        </div>
+        <div class="title">
+            <h1>Traffic Light</h1>
+        </div>
+        <div class="menu-container">
+            <div class="menu-icon" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="dropdown-content" id="dropdownMenu">
+                <a href="Home.html">Home</a>
+                <a href="Biodata.html">Biodata</a>
+                <div class="nested-dropdown">
+                    <a href="#" onclick="toggleSubmenu(event, this)">Rangkuman</a>
+                    <div class="nested-content">
+                        <a href="Bab1.html">BAB 1</a>
+                        <a href="Bab2.html">BAB 2</a>
+                        <a href="Bab3.html">BAB 3</a>
+                    </div>
+                </div>
+              <div class="nested-dropdown">
+                    <a  href="#" onclick="toggleSubmenu(event, this)">Project</a>
+                    <div class="nested-content">
+                        <a href="Trafficlight.html">Traffic Light</a>
+                        <a href="Buzzer.html">Buzzer</a>
+                        <a href="Servo.html">Servo</a>
+                    
+                    </div>
+                </div>
+              <a href="p5.html">P5</a>
+            </div>
+        </div>
+    </nav>
+<body>
+    <div class="jumbotron">
+        <h2>Rangkuman Traffic Light</h2>
+        <p>Pemahaman Dasar Sistem Lampu Lalu Lintas dengan Arduino</p>
+    </div>
+
+    <div class="content">
+        <div class="info-section">
+            <h3>1. Pengertian Traffic Light</h3>
+            <div class="typing">
+                Traffic Light atau Lampu Lalu Lintas adalah sistem kendali yang mengatur pergerakan kendaraan dan pejalan kaki di persimpangan jalan. Sistem ini menggunakan tiga warna dasar:
+                <ul class="bullet-list">
+                    <li>Merah: Tanda berhenti</li>
+                    <li>Kuning: Tanda persiapan</li>
+                    <li>Hijau: Tanda jalan</li>
+                </ul>
+            </div>
+
+            <h3>2. Komponen yang Dibutuhkan</h3>
+            <div class="typing">
+                <ul class="numbered-list">
+                    <li>Arduino Uno R3</li>
+                    <li>LED Merah</li>
+                    <li>LED Kuning</li>
+                    <li>LED Hijau</li>
+                    <li>Resistor 220Ω (3 buah)</li>
+                    <li>Kabel jumper</li>
+                    <li>Breadboard</li>
+                </ul>
+            </div>
+
+            <h3>3. Cara Kerja</h3>
+            <div class="typing">
+                <ul class="numbered-list">
+                    <li>LED Merah menyala selama 5 detik</li>
+                    <li>LED Kuning menyala selama 2 detik</li>
+                    <li>LED Hijau menyala selama 5 detik</li>
+                    <li>LED Kuning menyala selama 2 detik sebelum kembali ke merah</li>
+                    <li>Siklus berulang secara terus menerus</li>
+                </ul>
+            </div>
+
+            <h3>4. Koneksi Pin Arduino</h3>
+            <div class="typing">
+                <ul class="bullet-list">
+                    <li>LED Merah → Pin 13</li>
+                    <li>LED Kuning → Pin 12</li>
+                    <li>LED Hijau → Pin 11</li>
+                    <li>Setiap LED terhubung ke GND melalui resistor 220Ω</li>
+                </ul>
+            </div>
+
+            <h3>5. Kode Program</h3>
+            <div class="code-section" style="margin-bottom:20px">
+                <pre>
+const int pinMerah = 13;
+const int pinKuning = 12;
+const int pinHijau = 11;
+
+void setup() {
+    pinMode(pinMerah, OUTPUT);
+    pinMode(pinKuning, OUTPUT);
+    pinMode(pinHijau, OUTPUT);
+}
+
+void loop() {
+    // Lampu Merah
+    digitalWrite(pinMerah, HIGH);
+    delay(5000);
+    
+    // Lampu Kuning
+    digitalWrite(pinMerah, LOW);
+    digitalWrite(pinKuning, HIGH);
+    delay(2000);
+    
+    // Lampu Hijau
+    digitalWrite(pinKuning, LOW);
+    digitalWrite(pinHijau, HIGH);
+    delay(5000);
+    
+    // Kembali ke Kuning
+    digitalWrite(pinHijau, LOW);
+    digitalWrite(pinKuning, HIGH);
+    delay(2000);
+    digitalWrite(pinKuning, LOW);
+}</pre>
+            </div>
+
+            <h3>6. Aplikasi di Kehidupan Nyata</h3>
+            <div class="typing">
+                <ul class="numbered-list">
+                    <li>Pengaturan lalu lintas di persimpangan jalan</li>
+                    <li>Sistem keamanan pejalan kaki</li>
+                    <li>Manajemen arus kendaraan</li>
+                    <li>Pencegahan kemacetan</li>
+                    <li>Pengurangan risiko kecelakaan</li>
+                </ul>
+            </div>
+
+            <h3>7. Pengembangan Lebih Lanjut</h3>
+            <div class="typing">
+                <ul class="numbered-list">
+                    <li>Penambahan countdown timer</li>
+                    <li>Integrasi dengan sensor kepadatan kendaraan</li>
+                    <li>Kontrol jarak jauh via WiFi/Bluetooth</li>
+                    <li>Sistem adaptif berdasarkan waktu</li>
+                    <li>Integrasi dengan sistem smart city</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+  <div class="external-links">
+                <h3>Contoh Penerapan Coding</h3>
+                <a href="https://wokwi.com/projects/414977178334787585" target="_blank">Simulasi Traffic Light</a>
+  </div>
+</div>
+</body>
+<footer class="footer">
+        <div class="social-links">
+            <a href="https://www.instagram.com/destin_yogaa" target="_blank">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                @destin_yogaa
+            </a>
+        </div>
+        <div class="copyright">
+            © 2024 Destin | Sistem Informasi
+        </div>
+    </footer>
+  <script>
+        function toggleMenu() {
+            const menuIcon = document.querySelector('.menu-icon');
+            const dropdownMenu = document.getElementById("dropdownMenu");
+            
+            menuIcon.classList.toggle("active");
+            
+            if (!dropdownMenu.classList.contains('show')) {
+                dropdownMenu.style.display = 'block';
+                setTimeout(() => {
+                    dropdownMenu.classList.add('show');
+                }, 10);
+            } else {
+                dropdownMenu.classList.remove('show');
+                setTimeout(() => {
+                    dropdownMenu.style.display = 'none';
+                }, 300);
+            }
+        }
+
+        function toggleSubmenu(event, element) {
+            event.preventDefault();
+            const nestedDropdown = element.parentElement;
+            const nestedContent = nestedDropdown.querySelector('.nested-content');
+            
+            if (nestedDropdown.classList.contains('active')) {
+                nestedContent.style.animation = 'slideUp 0.3s ease forwards';
+                setTimeout(() => {
+                    nestedDropdown.classList.remove('active');
+                    nestedContent.style.animation = '';
+                }, 300);
+            } else {
+                nestedDropdown.classList.add('active');
+                nestedContent.style.animation = 'slideDown 0.3s ease forwards';
+            }
+        }
+
+        // Close menu when clicking outside
+        window.onclick = function(event) {
+            if (!event.target.matches('.menu-icon') && 
+                !event.target.matches('.fa-bars') && 
+                !event.target.matches('.nested-dropdown > a')) {
+                
+                const menuIcon = document.querySelector('.menu-icon');
+                const dropdownMenu = document.getElementById("dropdownMenu");
+                const nestedDropdowns = document.getElementsByClassName("nested-dropdown");
+                
+                menuIcon.classList.remove("active");
+                
+                if (dropdownMenu.classList.contains('show')) {
+                    dropdownMenu.classList.remove('show');
+                    setTimeout(() => {
+                        dropdownMenu.style.display = 'none';
+                    }, 300);
+                }
+
+                for (var i = 0; i < nestedDropdowns.length; i++) {
+                    const nestedDropdown = nestedDropdowns[i];
+                    const nestedContent = nestedDropdown.querySelector('.nested-content');
+                    
+                    if (nestedDropdown.classList.contains('active')) {
+                        nestedContent.style.animation = 'slideUp 0.3s ease forwards';
+                        setTimeout(() => {
+                            nestedDropdown.classList.remove('active');
+                            nestedContent.style.animation = '';
+                        }, 300);
+                    }
+                }
+            }
+        }
+    </script>
+</html>
